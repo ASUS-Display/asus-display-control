@@ -42,8 +42,8 @@ ASUS Display Control CLI를 사용하여 원격 IT 관리와 기업 워크스테
 
 | 플랫폼 | 다운로드 | 실행 파일 |
 | --- | --- | --- |
-| Windows | [dwc_win.zip](https://github.com/ASUS-Display/asus-display-control/raw/main/cli/windows/dwc_win.zip) | `dwc.exe` |
-| macOS | [dwc_mac.zip](https://github.com/ASUS-Display/asus-display-control/raw/main/cli/macOS/dwc_mac.zip) | `dwc` |
+| Windows | [dwc_win.zip](https://github.com/ASUS-Display/asus-display-control/releases/latest/download/dwc_win.zip) | `dwc.exe` |
+| macOS | [dwc_mac.zip](https://github.com/ASUS-Display/asus-display-control/releases/latest/download/dwc_mac.zip) | `dwc` |
 
 ### CLI 설치
 
@@ -53,9 +53,9 @@ ASUS Display Control CLI를 사용하여 원격 IT 관리와 기업 워크스테
 | 플랫폼 | 스크립트 | 업데이트 항목 |
 | --- | --- | --- |
 | Windows | `dwc\install.bat` (`win-x64` 또는 `win-x32` 자동 선택) | Windows 환경 변수의 `PATH` |
-| macOS | `install.sh` | 셸 프로필의 `PATH` |
+| macOS | `macOS/install.sh` | 셸 프로필의 `PATH` |
 
-**참고**: 설치 후 폴더를 이동하거나 삭제하지 마십시오 — 폴더가 이동되거나 삭제되면 CLI가 작동하지 않습니다.
+**참고**: Windows에서 기본(현재 사용자) 설치를 한 후에는 폴더를 이동하거나 삭제하지 마십시오 — 폴더가 이동되거나 삭제되면 CLI가 작동하지 않습니다. `dwc\install.bat /system`은 모든 사용자용으로 설치하며 CLI를 `%ProgramFiles%\ASUS\DisplayControlAPI\`에 복사합니다. macOS에서는 `install.sh`가 CLI를 복사하므로 설치 후 폴더를 삭제해도 됩니다.
 
 <img src="../image/IMG_DWC_CLI_Install.png" alt="CLI Installation" width="700">
 
@@ -115,7 +115,7 @@ Agent Skill은 [skills/asus-display-control/SKILL.md](../skills/asus-display-con
 
 ## ⚙️ 요구 사항
 
-- Windows 10/11 또는 macOS 12 이상.
+- Windows 10/11 또는 macOS 13 이상.
 - DDC/CI를 지원하는 ASUS 모니터.
 - 모니터 OSD 메뉴에서 DDC/CI 활성화.
 - DisplayPort 또는 HDMI와 같이 DDC/CI를 지원하는 디스플레이 연결.

@@ -42,8 +42,8 @@ ASUS Display Control 提供查詢與設定 ASUS 螢幕的工具。
 
 | 平台 | 下載 | 執行檔 |
 | --- | --- | --- |
-| Windows | [dwc_win.zip](https://github.com/ASUS-Display/asus-display-control/raw/main/cli/windows/dwc_win.zip) | `dwc.exe` |
-| macOS | [dwc_mac.zip](https://github.com/ASUS-Display/asus-display-control/raw/main/cli/macOS/dwc_mac.zip) | `dwc` |
+| Windows | [dwc_win.zip](https://github.com/ASUS-Display/asus-display-control/releases/latest/download/dwc_win.zip) | `dwc.exe` |
+| macOS | [dwc_mac.zip](https://github.com/ASUS-Display/asus-display-control/releases/latest/download/dwc_mac.zip) | `dwc` |
 
 ### CLI 安裝
 
@@ -53,9 +53,9 @@ ASUS Display Control 提供查詢與設定 ASUS 螢幕的工具。
 | 平台 | 腳本 | 更新項目 |
 | --- | --- | --- |
 | Windows | `dwc\install.bat`(自動選擇 `win-x64` 或 `win-x32`) | Windows 環境變數中的 `PATH` |
-| macOS | `install.sh` | Shell 設定檔中的 `PATH` |
+| macOS | `macOS/install.sh` | Shell 設定檔中的 `PATH` |
 
-**注意**：安裝後請勿移動或刪除該資料夾——若資料夾被移動或刪除，CLI 將無法正常運作。
+**注意**：在 Windows 上以預設方式（目前使用者）安裝後，請勿移動或刪除該資料夾——若資料夾被移動或刪除，CLI 將無法正常運作。`dwc\install.bat /system` 則會為所有使用者安裝，並將 CLI 複製到 `%ProgramFiles%\ASUS\DisplayControlAPI\`。在 macOS 上，`install.sh` 會複製 CLI，因此安裝後可以刪除該資料夾。
 
 <img src="../image/IMG_DWC_CLI_Install.png" alt="CLI Installation" width="700">
 
@@ -115,7 +115,7 @@ ASUS Display Control 提供查詢與設定 ASUS 螢幕的工具。
 
 ## ⚙️ 系統需求
 
-- Windows 10/11，或 macOS 12 以上版本。
+- Windows 10/11，或 macOS 13 以上版本。
 - 支援 DDC/CI 的 ASUS 螢幕。
 - 在螢幕 OSD 選單中啟用 DDC/CI。
 - 支援 DDC/CI 傳輸的顯示連接，例如 DisplayPort 或 HDMI。

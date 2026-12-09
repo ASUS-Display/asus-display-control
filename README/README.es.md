@@ -42,8 +42,8 @@ Use ASUS Display Control CLI para la gestión remota de TI y la configuración e
 
 | Plataforma | Descarga | Ejecutable |
 | --- | --- | --- |
-| Windows | [dwc_win.zip](https://github.com/ASUS-Display/asus-display-control/raw/main/cli/windows/dwc_win.zip) | `dwc.exe` |
-| macOS | [dwc_mac.zip](https://github.com/ASUS-Display/asus-display-control/raw/main/cli/macOS/dwc_mac.zip) | `dwc` |
+| Windows | [dwc_win.zip](https://github.com/ASUS-Display/asus-display-control/releases/latest/download/dwc_win.zip) | `dwc.exe` |
+| macOS | [dwc_mac.zip](https://github.com/ASUS-Display/asus-display-control/releases/latest/download/dwc_mac.zip) | `dwc` |
 
 ### Instalación de CLI
 
@@ -53,9 +53,9 @@ Los scripts de instalación están incluidos en la carpeta descomprimida.
 | Plataforma | Script | Actualiza |
 | --- | --- | --- |
 | Windows | `dwc\install.bat` (elige `win-x64` o `win-x32` automáticamente) | `PATH` en las Variables de Entorno de Windows |
-| macOS | `install.sh` | `PATH` en el perfil del shell |
+| macOS | `macOS/install.sh` | `PATH` en el perfil del shell |
 
-**Nota**: No mueva ni elimine la carpeta después de la instalación — la CLI dejará de funcionar si la carpeta se mueve o se elimina.
+**Nota**: En Windows, no mueva ni elimine la carpeta después de una instalación predeterminada (para el usuario actual) — la CLI dejará de funcionar si la carpeta se mueve o se elimina. `dwc\install.bat /system` instala para todos los usuarios y copia la CLI en `%ProgramFiles%\ASUS\DisplayControlAPI\`. En macOS, `install.sh` copia la CLI, por lo que la carpeta se puede eliminar después.
 
 <img src="../image/IMG_DWC_CLI_Install.png" alt="CLI Installation" width="700">
 
@@ -115,7 +115,7 @@ Esta lista no es exhaustiva — si no estás seguro de a qué categoría pertene
 
 ## ⚙️ Requisitos
 
-- Windows 10/11, macOS 12 o posterior.
+- Windows 10/11, macOS 13 o posterior.
 - Un monitor ASUS con compatibilidad DDC/CI.
 - DDC/CI habilitado en el menú OSD del monitor.
 - Una conexión de pantalla que transmita DDC/CI, como DisplayPort o HDMI.

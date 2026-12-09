@@ -1,7 +1,7 @@
 ---
 name: asus-display-control
 description: Control ASUS monitor settings via DWC CLI, including query, set, reset, raw VCP commands, and capabilities lookup
-version: 1.0.3
+version: 1.0.4
 language: en
 ---
 
@@ -22,16 +22,16 @@ The CLI binary must be installed. If missing, install it automatically — don't
 
 Note the folder that holds the binary (`<bin_dir>`): the installer only updates `PATH` for *future* sessions, so for the rest of this session call the binary by its full path (`<bin_dir>\dwc.exe` / `<bin_dir>/dwc`) instead of the bare command used elsewhere in this file.
 
-**Windows:** download [dwc_win.zip](https://github.com/ASUS-Display/asus-display-control/raw/main/cli/windows/dwc_win.zip) and unzip it to `<extract_dir>`. The archive contains a `dwc` folder with one build per architecture, `dwc\win-x64\` (64-bit x64 Windows) and `dwc\win-x32\` (32-bit Windows; also used on ARM64 under emulation), so `<bin_dir>` is one of those two. Run that folder's `install.ps1` directly — not `install.bat`, whose UAC elevation dialog blocks unattended runs:
+**Windows:** download [dwc_win.zip](https://github.com/ASUS-Display/asus-display-control/releases/latest/download/dwc_win.zip) and unzip it to `<extract_dir>`. The archive contains a `dwc` folder with one build per architecture, `dwc\win-x64\` (64-bit x64 Windows) and `dwc\win-x32\` (32-bit Windows; also used on ARM64 under emulation), so `<bin_dir>` is one of those two. Run that folder's `install.ps1` directly — not `install.bat`, whose UAC elevation dialog blocks unattended runs:
 ```powershell
 $arch = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
 $binDir = Join-Path '<extract_dir>' $(if ($arch -eq 'AMD64') { 'dwc\win-x64' } else { 'dwc\win-x32' })
 powershell -NoProfile -ExecutionPolicy Bypass -File "$binDir\install.ps1"
 ```
 
-**macOS:** download [dwc_mac.zip](https://github.com/ASUS-Display/asus-display-control/raw/main/cli/macOS/dwc_mac.zip), unzip to `<extract_dir>`, then run non-interactively:
+**macOS:** download [dwc_mac.zip](https://github.com/ASUS-Display/asus-display-control/releases/latest/download/dwc_mac.zip), unzip to `<extract_dir>`, then run non-interactively. The archive contains a `macOS` folder; the `--user` install needs no password and copies the binary into `~/.local/share/dwc`, so `<bin_dir>` is `~/.local/bin`:
 ```bash
-./install.sh --user
+sh '<extract_dir>/macOS/install.sh' --user
 ```
 
 Verify with `<bin_dir>/dwc help` (or `dwc.exe` on Windows). If that fails, check the installer's output for a fixable cause (blocked download, antivirus quarantine, permissions) and retry — only tell the user to install manually as a last resort.
@@ -51,6 +51,8 @@ Then read/write properties:
 dwc get <property> [--id <id>]              # read a property
 dwc set <property> <value> [--id <id>]       # write a property (value is numeric)
 ```
+
+Raw VCP codes for `getvcp` / `setvcp` must be written as `0x` hex (`dwc getvcp 0x10`); a code without `0x` is rejected. `Sharpness`, `Overdrive`, `BlackLevel` and the `ColorAugmentation*` properties use the value shown on the monitor's OSD, not the raw VCP value.
 
 Rules and flow:
 - Default target is all monitors (equivalent to `--all`); don't combine `--all` and `--id`.

@@ -29,8 +29,8 @@ The agent translates your request into the appropriate CLI command, executes it,
 
 | Platform | Download | Executable |
 | --- | --- | --- |
-| Windows | [dwc_win.zip](https://github.com/ASUS-Display/asus-display-control/raw/main/cli/windows/dwc_win.zip) | `dwc.exe` |
-| macOS | [dwc_mac.zip](https://github.com/ASUS-Display/asus-display-control/raw/main/cli/macOS/dwc_mac.zip) | `dwc` |
+| Windows | [dwc_win.zip](https://github.com/ASUS-Display/asus-display-control/releases/latest/download/dwc_win.zip) | `dwc.exe` |
+| macOS | [dwc_mac.zip](https://github.com/ASUS-Display/asus-display-control/releases/latest/download/dwc_mac.zip) | `dwc` |
 
 ### 2. Run the install script
 
@@ -39,9 +39,9 @@ Unzip the archive, then run the install script included in the unzipped folder. 
 | Platform | Script | Updates |
 | --- | --- | --- |
 | Windows | `dwc\install.bat` (picks `win-x64` or `win-x32` automatically) | `PATH` in Windows Environment Variables |
-| macOS | `install.sh` | `PATH` in shell profile |
+| macOS | `macOS/install.sh` | `PATH` in shell profile |
 
-**Note**: Do not move or delete the folder after installation — the CLI will stop working if the folder is moved or removed.
+**Note**: On Windows, do not move or delete the folder after a default (current-user) installation — the CLI will stop working if the folder is moved or removed. `dwc\install.bat /system` installs for all users and copies the CLI to `%ProgramFiles%\ASUS\DisplayControlAPI\` instead. On macOS, `install.sh` copies the CLI, so the folder can be deleted afterwards.
 
 ### 3. Verify the installation
 
@@ -97,7 +97,7 @@ Copy or reference [SKILL.md](SKILL.md) in your agent's skill or instruction dire
 | Field | Value |
 |---|---|
 | Name | `asus-display-control` |
-| Version | `1.0.1` |
+| Version | `1.0.4` |
 | Language | English |
 | File | [SKILL.md](SKILL.md) |
 | Raw URL | [SKILL.md (raw)](https://github.com/ASUS-Display/asus-display-control/raw/main/skills/asus-display-control/SKILL.md) |

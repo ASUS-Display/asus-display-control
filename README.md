@@ -42,8 +42,8 @@ Use ASUS Display Control CLI for remote IT management and standardized monitor c
 
 | Platform | Download | Executable |
 | --- | --- | --- |
-| Windows | [dwc_win.zip](https://github.com/ASUS-Display/asus-display-control/raw/main/cli/windows/dwc_win.zip) | `dwc.exe` |
-| macOS | [dwc_mac.zip](https://github.com/ASUS-Display/asus-display-control/raw/main/cli/macOS/dwc_mac.zip) | `dwc` |
+| Windows | [dwc_win.zip](https://github.com/ASUS-Display/asus-display-control/releases/latest/download/dwc_win.zip) | `dwc.exe` |
+| macOS | [dwc_mac.zip](https://github.com/ASUS-Display/asus-display-control/releases/latest/download/dwc_mac.zip) | `dwc` |
 
 ### CLI Installation
 
@@ -53,9 +53,9 @@ The install scripts are included in the unzipped folder.
 | Platform | Script | Updates |
 | --- | --- | --- |
 | Windows | `dwc\install.bat` (picks `win-x64` or `win-x32` automatically) | `PATH` in Windows Environment Variables |
-| macOS | `install.sh` | `PATH` in shell profile |
+| macOS | `macOS/install.sh` | `PATH` in shell profile |
 
-**Note**: Do not move or delete the folder after installation — the CLI will stop working if the folder is moved or removed.
+**Note**: On Windows, do not move or delete the folder after a default (current-user) installation — the CLI will stop working if the folder is moved or removed. `dwc\install.bat /system` installs for all users and copies the CLI to `%ProgramFiles%\ASUS\DisplayControlAPI\` instead. On macOS, `install.sh` copies the CLI, so the folder can be deleted afterwards.
 
 <img src="image/IMG_DWC_CLI_Install.png" alt="CLI Installation" width="700">
 
@@ -116,7 +116,7 @@ This list isn't exhaustive — if you're unsure about a specific agent, check wh
 
 ## ⚙️ Requirements
 
-- Windows 10/11, macOS 12 or later.
+- Windows 10/11, macOS 13 or later.
 - An ASUS monitor with DDC/CI support.
 - DDC/CI enabled in the monitor OSD menu.
 - A display connection that passes DDC/CI, such as DisplayPort or HDMI.
