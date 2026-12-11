@@ -6,7 +6,7 @@
 
 対象バージョン: `0.3.0`
 
-ダウンロードとインストール手順については、[README.md](../../README/README.ja.md#-cli-クイックスタート) を参照してください。
+ダウンロードとインストール手順については、[README.md](../README/README.ja.md#-cli-クイックスタート) を参照してください。
 
 ## 使用方法
 
@@ -57,7 +57,7 @@ dwc <command> [options]
 | `getcaps` | `dwc.exe getcaps [options]` | 生の VCP 機能文字列を取得します。 |
 | `getvcp` | `dwc.exe getvcp <code> [options]` | 生の VCP コードの値を取得します。 |
 | `setvcp` | `dwc.exe setvcp <code> <value> [options]` | 生の VCP コードの値を設定します。 |
-| `mcp` | `dwc.exe mcp` | AI エージェント向けに、stdin/stdout 上の MCP サーバーとして実行します。[MCP サーバーモード](#mcp-サーバーモード) を参照してください。 |
+| `mcp` | `dwc.exe mcp` | AI エージェント向けに、stdin/stdout 上で MCP モードで実行します。[MCP モード](#mcp-モード) を参照してください。 |
 
 ### VCP コード
 
@@ -276,9 +276,9 @@ VCP `0xF2` はシリーズごとに異なる設定を制御しますが、CLI �
 | `OledTaskbarDetection` | OLED 自動ロゴ輝度のタスクバー検出、`0:OFF`、`1:ON`。 |
 | `OledBoundaryDetection` | OLED 自動ロゴ輝度の境界検出、`0:OFF`、`1:ON`。 |
 
-## MCP サーバーモード
+## MCP モード
 
-`dwc.exe mcp` は CLI を stdin/stdout 上の [MCP](https://modelcontextprotocol.io)（Model Context Protocol）サーバーとして実行し、AI エージェントがモニターを一覧表示したり、その設定を読み取り・変更したりできるようにします。他のランタイムは不要です。エージェントの設定で CLI 自体を指定してください。
+`dwc.exe mcp` は CLI を stdin/stdout 上で [MCP](https://modelcontextprotocol.io)（Model Context Protocol）モードで実行し、AI エージェントがモニターを一覧表示したり、その設定を読み取り・変更したりできるようにします。他のランタイムは不要です。エージェントの設定で CLI 自体を指定してください。
 
 ```json
 {
@@ -314,7 +314,7 @@ macOS では、`command` に `/usr/local/bin/dwc` などの `dwc` のパスを�
 - `id` を指定しない場合、読み取り系のツールはすべてのモニターを対象とします。`set_property`、`set_vcp`、`reset_settings` は、`id` を指定しない場合、接続されているモニターがちょうど 1 台のときにのみ実行されます。
 - `list_monitors` の後にモニター構成が変わった場合、その ID にもう存在しないモニターを対象とする呼び出しは失敗し、`list_monitors` を再度呼び出すよう求めます。
 - モニター操作は一度に 1 つだけ実行されます。30 秒を超える操作にはエラーが返されます。
-- stdin が閉じられると、サーバーは終了コード `0` で終了します。
+- stdin が閉じられると、`dwc.exe mcp` は終了コード `0` で終了します。
 
 ## 終了コード
 

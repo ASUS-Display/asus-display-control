@@ -6,7 +6,7 @@
 
 대상 버전: `0.3.0`
 
-다운로드 및 설치 방법은 [README.md](../../README/README.ko.md#-cli-빠른-시작)를 참조하십시오.
+다운로드 및 설치 방법은 [README.md](../README/README.ko.md#-cli-빠른-시작)를 참조하십시오.
 
 ## 사용법
 
@@ -57,7 +57,7 @@ dwc <command> [options]
 | `getcaps` | `dwc.exe getcaps [options]` | 원시 VCP 기능 문자열을 가져옵니다. |
 | `getvcp` | `dwc.exe getvcp <code> [options]` | 원시 VCP 코드의 값을 가져옵니다. |
 | `setvcp` | `dwc.exe setvcp <code> <value> [options]` | 원시 VCP 코드의 값을 설정합니다. |
-| `mcp` | `dwc.exe mcp` | AI 에이전트용 MCP 서버로 stdin/stdout에서 실행합니다. [MCP 서버 모드](#mcp-서버-모드)를 참조하십시오. |
+| `mcp` | `dwc.exe mcp` | AI 에이전트용 MCP 모드로 stdin/stdout에서 실행합니다. [MCP 모드](#mcp-모드)를 참조하십시오. |
 
 ### VCP 코드
 
@@ -276,9 +276,9 @@ VCP `0xF2`는 시리즈마다 서로 다른 설정을 제어하며, CLI는 시�
 | `OledTaskbarDetection` | OLED 자동 로고 밝기의 작업 표시줄 감지, `0:OFF`, `1:ON`. |
 | `OledBoundaryDetection` | OLED 자동 로고 밝기의 경계 감지, `0:OFF`, `1:ON`. |
 
-## MCP 서버 모드
+## MCP 모드
 
-`dwc.exe mcp`는 CLI를 stdin/stdout 기반의 [MCP](https://modelcontextprotocol.io)(Model Context Protocol) 서버로 실행하여, AI 에이전트가 모니터를 나열하고 설정을 읽거나 변경할 수 있게 합니다. 별도의 런타임은 필요 없으며, 에이전트가 CLI 자체를 가리키도록 설정하면 됩니다.
+`dwc.exe mcp`는 CLI를 stdin/stdout 기반의 [MCP](https://modelcontextprotocol.io)(Model Context Protocol) 모드로 실행하여, AI 에이전트가 모니터를 나열하고 설정을 읽거나 변경할 수 있게 합니다. 별도의 런타임은 필요 없으며, 에이전트가 CLI 자체를 가리키도록 설정하면 됩니다.
 
 ```json
 {
@@ -314,7 +314,7 @@ macOS에서는 `command`에 `/usr/local/bin/dwc`와 같은 `dwc`의 경로를 �
 - `id`가 없으면 읽기 도구는 모든 모니터를 대상으로 동작합니다. `set_property`, `set_vcp`, `reset_settings`는 `id` 없이 호출하면 모니터가 정확히 하나만 연결되어 있을 때만 실행됩니다.
 - `list_monitors` 이후 모니터 구성이 바뀌면, 더 이상 해당 ID에 있지 않은 모니터를 대상으로 하는 호출은 실패하며 `list_monitors`를 다시 호출하라고 안내합니다.
 - 모니터 작업은 한 번에 하나씩만 실행되며, 30초 넘게 걸리는 작업에는 오류가 반환됩니다.
-- stdin이 닫히면 서버는 코드 `0`으로 종료됩니다.
+- stdin이 닫히면 `dwc.exe mcp`는 코드 `0`으로 종료됩니다.
 
 ## 종료 코드
 

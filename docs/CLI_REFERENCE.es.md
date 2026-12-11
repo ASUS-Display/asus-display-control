@@ -6,7 +6,7 @@ Este documento describe la sintaxis de comandos de la CLI de ASUS Display Contro
 
 Versión cubierta: `0.3.0`
 
-Para instrucciones de descarga e instalación, consulte [README.md](../../README/README.es.md#-cli-inicio-rápido).
+Para instrucciones de descarga e instalación, consulte [README.md](../README/README.es.md#-cli-inicio-rápido).
 
 ## Uso
 
@@ -57,7 +57,7 @@ Notas sobre la selección de monitores:
 | `getcaps` | `dwc.exe getcaps [options]` | Obtiene la cadena de capacidades VCP en bruto. |
 | `getvcp` | `dwc.exe getvcp <code> [options]` | Obtiene el valor de un código VCP en bruto. |
 | `setvcp` | `dwc.exe setvcp <code> <value> [options]` | Establece el valor de un código VCP en bruto. |
-| `mcp` | `dwc.exe mcp` | Se ejecuta como servidor MCP en stdin/stdout para agentes de IA. Consulte [Modo servidor MCP](#modo-servidor-mcp). |
+| `mcp` | `dwc.exe mcp` | Se ejecuta en modo MCP en stdin/stdout para agentes de IA. Consulte [Modo MCP](#modo-mcp). |
 
 ### Códigos VCP
 
@@ -276,9 +276,9 @@ El VCP `0xF2` controla un ajuste distinto en cada serie, y la CLI no comprueba l
 | `OledTaskbarDetection` | Detección de barra de tareas del brillo automático de logotipo OLED, `0:OFF`, `1:ON`. |
 | `OledBoundaryDetection` | Detección de límites del brillo automático de logotipo OLED, `0:OFF`, `1:ON`. |
 
-## Modo servidor MCP
+## Modo MCP
 
-`dwc.exe mcp` ejecuta la CLI como servidor [MCP](https://modelcontextprotocol.io) (Model Context Protocol) sobre stdin/stdout, para que los agentes de IA puedan enumerar los monitores y leer o cambiar sus ajustes. No se necesita ningún otro entorno de ejecución: basta con indicar al agente la propia CLI.
+`dwc.exe mcp` ejecuta la CLI en modo [MCP](https://modelcontextprotocol.io) (Model Context Protocol) sobre stdin/stdout, para que los agentes de IA puedan enumerar los monitores y leer o cambiar sus ajustes. No se necesita ningún otro entorno de ejecución: basta con indicar al agente la propia CLI.
 
 ```json
 {
@@ -314,7 +314,7 @@ Notas:
 - Sin `id`, las herramientas de lectura actúan sobre todos los monitores. `set_property`, `set_vcp` y `reset_settings` sin `id` solo se ejecutan mientras haya exactamente un monitor conectado.
 - Si los monitores cambian después de `list_monitors`, una llamada dirigida a un monitor que ya no está en su ID falla y pide volver a ejecutar `list_monitors`.
 - Solo se ejecuta una operación de monitor a la vez; una operación que tarda más de 30 segundos se responde con un error.
-- El servidor termina con el código `0` cuando se cierra stdin.
+- `dwc.exe mcp` termina con el código `0` cuando se cierra stdin.
 
 ## Códigos de salida
 

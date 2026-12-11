@@ -6,7 +6,7 @@ This document describes the command syntax for the ASUS Display Control CLI.
 
 Version covered: `0.3.0`
 
-For download and installation instructions, see [README.md](../../README.md#-cli-quick-start).
+For download and installation instructions, see [README.md](../README.md#-cli-quick-start).
 
 ## Usage
 
@@ -57,7 +57,7 @@ Monitor selection notes:
 | `getcaps` | `dwc.exe getcaps [options]` | Get the raw VCP capabilities string. |
 | `getvcp` | `dwc.exe getvcp <code> [options]` | Get the value of a raw VCP code. |
 | `setvcp` | `dwc.exe setvcp <code> <value> [options]` | Set the value of a raw VCP code. |
-| `mcp` | `dwc.exe mcp` | Run as an MCP server on stdin/stdout for AI agents. See [MCP Server Mode](#mcp-server-mode). |
+| `mcp` | `dwc.exe mcp` | Run in MCP mode on stdin/stdout for AI agents. See [MCP Mode](#mcp-mode). |
 
 ### VCP codes
 
@@ -276,9 +276,9 @@ VCP `0xF2` controls a different setting on each series, and the CLI does not che
 | `OledTaskbarDetection` | OLED auto logo brightness taskbar detection, `0:OFF`, `1:ON`. |
 | `OledBoundaryDetection` | OLED auto logo brightness boundary detection, `0:OFF`, `1:ON`. |
 
-## MCP Server Mode
+## MCP Mode
 
-`dwc.exe mcp` runs the CLI as an [MCP](https://modelcontextprotocol.io) (Model Context Protocol) server over stdin/stdout, so that AI agents can list monitors and read or change their settings. No other runtime is needed: point the agent at the CLI itself.
+`dwc.exe mcp` runs the CLI in [MCP](https://modelcontextprotocol.io) (Model Context Protocol) mode over stdin/stdout, so that AI agents can list monitors and read or change their settings. No other runtime is needed: point the agent at the CLI itself.
 
 ```json
 {
@@ -314,7 +314,7 @@ Notes:
 - Without `id`, the read tools act on every monitor. `set_property`, `set_vcp` and `reset_settings` without `id` run only while exactly one monitor is connected.
 - If the monitors change after `list_monitors`, a call that targets a monitor that is no longer at its ID fails and asks for `list_monitors` again.
 - Only one monitor operation runs at a time; an operation that takes more than 30 seconds is answered with an error.
-- The server exits with code `0` when stdin is closed.
+- `dwc.exe mcp` exits with code `0` when stdin is closed.
 
 ## Exit Codes
 

@@ -6,7 +6,7 @@
 
 适用版本：`0.3.0`
 
-如需下载与安装说明，请参阅 [README.md](../../README/README.zh-CN.md#-cli-快速入门)。
+如需下载与安装说明，请参阅 [README.md](../README/README.zh-CN.md#-cli-快速入门)。
 
 ## 使用方法
 
@@ -57,7 +57,7 @@ dwc <command> [options]
 | `getcaps` | `dwc.exe getcaps [options]` | 获取原始 VCP 功能字符串。 |
 | `getvcp` | `dwc.exe getvcp <code> [options]` | 获取原始 VCP 代码的值。 |
 | `setvcp` | `dwc.exe setvcp <code> <value> [options]` | 设置原始 VCP 代码的值。 |
-| `mcp` | `dwc.exe mcp` | 作为 MCP 服务器通过 stdin/stdout 运行，供 AI 代理使用。请参阅 [MCP 服务器模式](#mcp-服务器模式)。 |
+| `mcp` | `dwc.exe mcp` | 以 MCP 模式通过 stdin/stdout 运行，供 AI 代理使用。请参阅 [MCP 模式](#mcp-模式)。 |
 
 ### VCP 代码
 
@@ -276,9 +276,9 @@ VCP `0xF2` 在不同系列上控制不同的设置，而 CLI 不会检查显示�
 | `OledTaskbarDetection` | OLED 自动标志亮度之任务栏检测，`0:OFF`、`1:ON`。 |
 | `OledBoundaryDetection` | OLED 自动标志亮度之边界检测，`0:OFF`、`1:ON`。 |
 
-## MCP 服务器模式
+## MCP 模式
 
-`dwc.exe mcp` 会将 CLI 作为 [MCP](https://modelcontextprotocol.io)（Model Context Protocol）服务器运行，通过 stdin/stdout 通信，让 AI 代理可以列出显示器并读取或更改其设置。无需任何其他运行环境：只需将代理指向 CLI 本身即可。
+`dwc.exe mcp` 会将 CLI 以 [MCP](https://modelcontextprotocol.io)（Model Context Protocol）模式运行，通过 stdin/stdout 通信，让 AI 代理可以列出显示器并读取或更改其设置。无需任何其他运行环境：只需将代理指向 CLI 本身即可。
 
 ```json
 {
@@ -314,7 +314,7 @@ VCP `0xF2` 在不同系列上控制不同的设置，而 CLI 不会检查显示�
 - 未指定 `id` 时，读取类工具会作用于所有显示器。未指定 `id` 时，`set_property`、`set_vcp` 与 `reset_settings` 仅在恰好连接一台显示器时才会执行。
 - 若在调用 `list_monitors` 之后显示器发生变化，针对已不在原 ID 上的显示器的调用将会失败，并要求重新调用 `list_monitors`。
 - 同一时间只执行一个显示器操作；超过 30 秒的操作会返回错误。
-- stdin 关闭时，服务器以代码 `0` 退出。
+- stdin 关闭时，`dwc.exe mcp` 以代码 `0` 退出。
 
 ## 退出代码
 

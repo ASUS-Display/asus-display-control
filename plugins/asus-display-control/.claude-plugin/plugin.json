@@ -1,0 +1,12 @@
+{
+  "name": "asus-display-control",
+  "version": "1.0.0",
+  "description": "Read and change ASUS monitor settings, such as brightness, contrast, and input source, from Claude (Windows x64 and macOS).",
+  "author": {
+    "name": "ASUS-Display"
+  },
+  "homepage": "https://github.com/ASUS-Display/asus-display-control",
+  "repository": "https://github.com/ASUS-Display/asus-display-control",
+  "license": "Apache-2.0",
+  "keywords": ["asus", "monitor", "display", "ddc-ci", "mcp"]
+}

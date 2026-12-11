@@ -1,0 +1,13 @@
+{
+  "name": "asus-display",
+  "owner": {
+    "name": "ASUS-Display"
+  },
+  "plugins": [
+    {
+      "name": "asus-display-control",
+      "source": "./plugins/asus-display-control",
+      "description": "Read and change ASUS monitor settings, such as brightness, contrast, and input source, from AI agents (Windows x64 and macOS)."
+    }
+  ]
+}
