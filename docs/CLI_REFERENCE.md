@@ -6,7 +6,7 @@ This document describes the command syntax for the ASUS Display Control CLI.
 
 Version covered: `0.3.0`
 
-For download and installation instructions, see [README.md](../README.md#-cli-quick-start).
+For download and installation instructions, see [README.md](../README.md#cli).
 
 ## Usage
 

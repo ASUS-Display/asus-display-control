@@ -6,7 +6,7 @@ Este documento describe la sintaxis de comandos de la CLI de ASUS Display Contro
 
 Versión cubierta: `0.3.0`
 
-Para instrucciones de descarga e instalación, consulte [README.md](../README/README.es.md#-cli-inicio-rápido).
+Para instrucciones de descarga e instalación, consulte [README.md](../README/README.es.md#cli).
 
 ## Uso
 

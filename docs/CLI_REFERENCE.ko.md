@@ -6,7 +6,7 @@
 
 대상 버전: `0.3.0`
 
-다운로드 및 설치 방법은 [README.md](../README/README.ko.md#-cli-빠른-시작)를 참조하십시오.
+다운로드 및 설치 방법은 [README.md](../README/README.ko.md#cli)를 참조하십시오.
 
 ## 사용법
 

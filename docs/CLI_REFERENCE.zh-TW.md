@@ -6,7 +6,7 @@
 
 適用版本：`0.3.0`
 
-如需下載與安裝說明，請參閱 [README.md](../README/README.zh-TW.md#-cli-快速開始)。
+如需下載與安裝說明，請參閱 [README.md](../README/README.zh-TW.md#cli)。
 
 ## 使用方式
 
